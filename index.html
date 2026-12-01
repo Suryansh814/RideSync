@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RideSync — Helmet Intercom &amp; Music</title>
+  <title>RideSync — Moto Intercom, Music &amp; Live Chat</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f3f5f9;
-      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f4f0;
+      color: #18181b;
       -webkit-tap-highlight-color: transparent;
     }
-    .card-elevated {
+    .moto-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e7e5e0;
+      box-shadow: 0 8px 24px -6px rgba(24, 24, 27, 0.06);
     }
     @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.75; }
+      0% { transform: scale(0.95); opacity: 0.8; }
       75% { transform: scale(1.18); opacity: 0; }
       100% { transform: scale(1.18); opacity: 0; }
     }
@@ -55,16 +55,16 @@
   <div id="toast-container" class="fixed top-3 left-1/2 -translate-x-1/2 sm:left-auto sm:right-4 sm:translate-x-0 z-50 flex flex-col gap-2 w-[92%] max-w-xs pointer-events-none"></div>
 
   <!-- Incoming Call Modal -->
-  <div id="call-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 text-center">
+  <div id="call-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-stone-200 max-w-sm w-full p-6 text-center">
       <div class="w-16 h-16 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 mb-4 animate-bounce">
         <i data-lucide="phone-incoming" class="w-8 h-8"></i>
       </div>
-      <p class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">Private Phone Call</p>
-      <h3 class="text-xl font-bold text-slate-900">Incoming Personal Call</h3>
-      <p class="text-sm text-slate-500 mt-1 mb-6">Answering isolates your audio—other riders will not hear this call.</p>
+      <p class="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-1">Private Phone Call</p>
+      <h3 class="text-xl font-bold text-zinc-900">Incoming Personal Call</h3>
+      <p class="text-sm text-zinc-500 mt-1 mb-6">Answering isolates your audio—other riders will not hear this call.</p>
       <div class="grid grid-cols-2 gap-3">
-        <button id="btn-decline-call" class="py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2">
+        <button id="btn-decline-call" class="py-3.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-zinc-700 font-semibold text-sm transition flex items-center justify-center gap-2">
           <i data-lucide="phone-off" class="w-4 h-4"></i> Decline
         </button>
         <button id="btn-answer-call" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
@@ -77,97 +77,97 @@
   <!-- SCREEN 1: STARTUP / LOBBY -->
   <main id="screen-lobby" class="flex-1 flex items-center justify-center p-4">
     <div class="w-full max-w-md">
-      <!-- Brand Header -->
+      <!-- Motorsport Brand Hero -->
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xl shadow-blue-600/25 mb-3.5">
-          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-zinc-900 text-orange-500 shadow-xl shadow-zinc-900/15 mb-3.5 border border-zinc-800">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 14a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h1"/>
             <path d="M4 14v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H6"/>
             <path d="M9 19v1a2 2 0 0 0 2 2h2"/>
           </svg>
         </div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">RideSync</h1>
-        <p class="text-sm text-slate-500 mt-1">HD Helmet Intercom &amp; Synced Group Music</p>
+        <h1 class="text-3xl font-extrabold tracking-tight text-zinc-900">Ride<span class="text-orange-600">Sync</span></h1>
+        <p class="text-sm text-zinc-500 mt-1">Moto Helmet Intercom • Synced Music • Live Chat</p>
       </div>
 
       <!-- Setup Card -->
-      <div class="card-elevated rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="moto-card rounded-3xl p-5 sm:p-7 space-y-5">
         <div>
-          <label for="input-rider-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Rider Name</label>
+          <label for="input-rider-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Rider Callsign</label>
           <input id="input-rider-name" type="text" maxlength="20" placeholder="Enter your name" value="Suryansh"
-            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+            class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-zinc-900 font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition" />
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
-          <button id="tab-create" class="py-2.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition">Create Room</button>
-          <button id="tab-join" class="py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Join with PIN</button>
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-stone-100 rounded-xl">
+          <button id="tab-create" class="py-2.5 rounded-lg text-sm font-bold bg-white text-zinc-900 shadow-sm transition">Create Pack</button>
+          <button id="tab-join" class="py-2.5 rounded-lg text-sm font-bold text-zinc-500 hover:text-zinc-900 transition">Join with PIN</button>
         </div>
 
         <!-- Create Room Panel -->
         <div id="panel-create" class="space-y-4">
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 flex items-center justify-between">
+          <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200/70 flex items-center justify-between">
             <div>
-              <p class="text-xs font-semibold text-blue-700">Room PIN</p>
-              <p id="preview-pin" class="text-3xl font-extrabold tracking-widest text-slate-900 mt-0.5">4829</p>
+              <p class="text-xs font-bold text-orange-700 uppercase tracking-wider">Pack PIN</p>
+              <p id="preview-pin" class="text-3xl font-extrabold tracking-widest text-zinc-900 mt-0.5">4829</p>
             </div>
-            <button id="btn-regen-pin" title="New PIN" class="p-2.5 rounded-xl bg-white text-blue-600 border border-blue-200 hover:bg-blue-50 active:scale-95 transition shadow-sm">
+            <button id="btn-regen-pin" title="New PIN" class="p-2.5 rounded-xl bg-white text-orange-600 border border-orange-200 hover:bg-orange-50 active:scale-95 transition shadow-sm">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
           </div>
-          <button id="btn-start-room" class="w-full py-3.5 px-5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
-            <i data-lucide="radio" class="w-5 h-5"></i> Start Ride Room
+          <button id="btn-start-room" class="w-full py-3.5 px-5 rounded-2xl bg-orange-600 hover:bg-orange-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2">
+            <i data-lucide="radio" class="w-5 h-5"></i> Start Ride Pack
           </button>
         </div>
 
         <!-- Join Room Panel -->
         <div id="panel-join" class="hidden space-y-4">
           <div>
-            <label for="input-join-pin" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Enter Friend's PIN</label>
+            <label for="input-join-pin" class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Enter Pack PIN</label>
             <input id="input-join-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="e.g. 4829"
-              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-extrabold tracking-widest text-center text-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition" />
+              class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-zinc-900 font-extrabold tracking-widest text-center text-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition" />
           </div>
-          <button id="btn-join-room" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-slate-900/15 transition flex items-center justify-center gap-2">
-            <i data-lucide="log-in" class="w-5 h-5"></i> Join Ride Room
+          <button id="btn-join-room" class="w-full py-3.5 px-5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-zinc-900/15 transition flex items-center justify-center gap-2">
+            <i data-lucide="log-in" class="w-5 h-5"></i> Join Ride Pack
           </button>
         </div>
 
-        <p class="text-[11px] text-center text-slate-400">
-          Your room stays active even if you refresh, until you tap Leave.
+        <p class="text-[11px] text-center text-zinc-400">
+          Auto-reconnects on refresh until you tap Leave.
         </p>
       </div>
     </div>
   </main>
 
-  <!-- SCREEN 2: ACTIVE RIDE COCKPIT -->
-  <div id="screen-room" class="hidden flex-1 flex flex-col max-w-4xl w-full mx-auto px-3 sm:px-5 pt-3 sm:pt-5 pb-32 sm:pb-6 gap-3.5">
+  <!-- SCREEN 2: ACTIVE MOTO COCKPIT -->
+  <div id="screen-room" class="hidden flex-1 flex flex-col max-w-3xl w-full mx-auto px-3 sm:px-5 pt-3 sm:pt-5 pb-32 gap-3">
 
-    <!-- Top Cockpit Bar -->
-    <header class="card-elevated rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+    <!-- Dark Carbon Header Bar -->
+    <header class="bg-zinc-900 text-white rounded-2xl px-4 py-3 flex items-center justify-between gap-2 shadow-lg">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <div class="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0">
           <i data-lucide="headphones" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">RideSync</span>
-            <span id="conn-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Connecting...
+            <span class="font-extrabold text-sm sm:text-base tracking-tight">Ride<span class="text-orange-500">Sync</span></span>
+            <span id="conn-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Connecting...
             </span>
           </div>
-          <div class="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
-            <span>PIN <strong id="active-pin" class="text-slate-900 tracking-wider font-bold">4829</strong></span>
-            <button id="btn-copy-pin" class="text-blue-600 hover:underline font-semibold">Copy</button>
+          <div class="flex items-center gap-1.5 text-xs text-zinc-400 mt-0.5">
+            <span>PIN <strong id="active-pin" class="text-white tracking-wider font-bold">4829</strong></span>
+            <button id="btn-copy-pin" class="text-orange-400 hover:underline font-semibold">Copy</button>
             <span>•</span>
-            <span id="rider-count-label" class="font-medium">1 Rider</span>
+            <span id="rider-count-label">1 Rider</span>
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-share-invite" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition flex items-center gap-1.5">
-          <i data-lucide="share-2" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Invite</span>
+        <button id="btn-share-invite" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-orange-400"></i> <span class="hidden sm:inline">Invite</span>
         </button>
-        <button id="btn-leave-room" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition flex items-center gap-1.5">
+        <button id="btn-leave-room" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition flex items-center gap-1.5">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Leave
         </button>
       </div>
@@ -189,165 +189,206 @@
       </button>
     </div>
 
-    <!-- Main Cockpit Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 flex-1">
+    <!-- 3-Tab Cockpit Switcher -->
+    <nav class="grid grid-cols-3 gap-1.5 p-1 bg-stone-200/70 rounded-2xl">
+      <button id="nav-intercom" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-zinc-900 shadow-sm transition flex items-center justify-center gap-1.5">
+        <i data-lucide="users" class="w-4 h-4 text-orange-600"></i> <span>Riders</span>
+      </button>
+      <button id="nav-music" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-600 hover:text-zinc-900 transition flex items-center justify-center gap-1.5">
+        <i data-lucide="music" class="w-4 h-4"></i> <span>Music</span>
+      </button>
+      <button id="nav-chat" class="relative py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-600 hover:text-zinc-900 transition flex items-center justify-center gap-1.5">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> <span>Live Chat</span>
+        <span id="chat-unread-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-orange-600 text-white text-[10px] font-extrabold leading-none">0</span>
+      </button>
+    </nav>
 
-      <!-- Left: Live Riders -->
-      <section class="lg:col-span-5 card-elevated rounded-3xl p-4 sm:p-5 flex flex-col">
+    <!-- VIEW 1: RIDERS & HELMET SETTINGS -->
+    <section id="view-intercom" class="space-y-3">
+      <div class="moto-card rounded-3xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Connected Helmets</h2>
-          <span class="text-[11px] font-semibold text-slate-400">128 kbps Stereo</span>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Connected Helmets</h2>
+          <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">128 kbps Stereo</span>
         </div>
 
-        <div id="riders-grid" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="riders-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
 
-        <div id="waiting-tip" class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
-          Share your Invite Link or PIN <strong id="waiting-pin" class="text-slate-800">4829</strong>. Friends appear here live as soon as they join.
+        <div id="waiting-tip" class="mt-4 p-3.5 rounded-2xl bg-stone-50 border border-dashed border-stone-300 text-center text-xs text-zinc-500">
+          Share your Invite Link or PIN <strong id="waiting-pin" class="text-zinc-900">4829</strong>. Friends appear here live as soon as they join.
         </div>
-      </section>
+      </div>
 
-      <!-- Right: Shared Music Deck + Helmet Rules -->
-      <section class="lg:col-span-7 flex flex-col gap-3.5">
+      <!-- Helmet Rules -->
+      <div class="moto-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Helmet Audio Rules</h2>
 
-        <!-- Shared Music Deck -->
-        <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                <i data-lucide="music" class="w-4 h-4"></i>
-              </div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Shared Music Deck</h2>
-            </div>
-            <span id="music-status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Stopped</span>
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <p class="text-sm font-semibold text-zinc-800">When Mic is Active</p>
+            <p class="text-xs text-zinc-500">Duck music to 15% or pause</p>
           </div>
+          <select id="select-talk-mode" class="text-xs font-bold bg-stone-100 border border-stone-200 rounded-xl px-3 py-2 text-zinc-800">
+            <option value="duck">Duck to 15%</option>
+            <option value="pause">Pause Music</option>
+          </select>
+        </label>
 
-          <!-- Now Playing Card -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="disc-3" class="w-6 h-6"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p id="track-title" class="font-bold text-sm text-slate-900 truncate">No track selected</p>
-              <p id="track-sub" class="text-xs text-slate-500 truncate">Admin Play/Pause syncs across all riders</p>
-            </div>
-            <div id="eq-bars" class="hidden items-end gap-1 h-5 shrink-0 pr-1">
-              <span class="eq-bar w-1 h-full bg-blue-600 rounded-full"></span>
-              <span class="eq-bar w-1 h-full bg-blue-600 rounded-full"></span>
-              <span class="eq-bar w-1 h-full bg-blue-600 rounded-full"></span>
-              <span class="eq-bar w-1 h-full bg-blue-600 rounded-full"></span>
-            </div>
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <p class="text-sm font-semibold text-zinc-800">Wind Noise Filter</p>
+            <p class="text-xs text-zinc-500">150Hz high-pass mic filter</p>
           </div>
+          <input id="toggle-wind" type="checkbox" checked class="w-4 h-4 accent-orange-600 rounded" />
+        </label>
 
-          <!-- Music Source Buttons -->
-          <div class="grid grid-cols-3 gap-2">
-            <label for="input-audio-file" class="cursor-pointer py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition flex items-center justify-center gap-1.5 text-center">
-              <i data-lucide="upload" class="w-3.5 h-3.5 shrink-0"></i> <span>Local MP3</span>
-            </label>
-            <button id="btn-capture-tab" class="py-2.5 px-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-semibold transition flex items-center justify-center gap-1.5 text-center">
-              <i data-lucide="cast" class="w-3.5 h-3.5 shrink-0"></i> <span>Tab Audio (PC)</span>
-            </button>
-            <button id="btn-test-beat" class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition flex items-center justify-center gap-1.5 text-center">
-              <i data-lucide="audio-lines" class="w-3.5 h-3.5 shrink-0"></i> <span>Ride Beat</span>
-            </button>
-            <input id="input-audio-file" type="file" accept="audio/*" class="hidden" />
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <p class="text-sm font-semibold text-zinc-800">Helmet Voice Prompts</p>
+            <p class="text-xs text-zinc-500">Spoken "Mic On / Off" audio cue</p>
           </div>
+          <input id="toggle-tts" type="checkbox" checked class="w-4 h-4 accent-orange-600 rounded" />
+        </label>
+      </div>
+    </section>
 
-          <!-- Quick Launch Spotify / YT Music -->
-          <div class="flex items-center justify-between gap-2 pt-0.5">
-            <div class="flex items-center gap-2">
-              <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"
-                class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center gap-1 transition">
-                <i data-lucide="external-link" class="w-3 h-3"></i> Spotify
-              </a>
-              <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer"
-                class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-[11px] font-semibold flex items-center gap-1 transition">
-                <i data-lucide="external-link" class="w-3 h-3"></i> YT Music
-              </a>
-            </div>
-            <span class="text-[11px] text-slate-400">Phone OS blocks 3rd-party capture in browser</span>
+    <!-- VIEW 2: SHARED MUSIC DECK -->
+    <section id="view-music" class="hidden space-y-3">
+      <div class="moto-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Group Music Player</h2>
+          <span id="music-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-zinc-600">Stopped</span>
+        </div>
+
+        <!-- Now Playing -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900 text-white flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="disc-3" class="w-6 h-6"></i>
           </div>
-
-          <!-- Play/Pause + Volume -->
-          <div class="flex items-center gap-3 pt-1 border-t border-slate-100">
-            <button id="btn-music-play" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-40" disabled>
-              <i data-lucide="play" class="w-4 h-4"></i> <span>Play / Pause</span>
-            </button>
-            <div class="flex items-center gap-2 w-28">
-              <i data-lucide="volume-2" class="w-4 h-4 text-slate-400 shrink-0"></i>
-              <input id="input-music-vol" type="range" min="0" max="100" value="85" class="w-full accent-blue-600" />
-            </div>
+          <div class="min-w-0 flex-1">
+            <p id="track-title" class="font-bold text-sm truncate">No track selected</p>
+            <p id="track-sub" class="text-xs text-zinc-400 truncate">Pick a song from your phone or paste an audio URL</p>
+          </div>
+          <div id="eq-bars" class="hidden items-end gap-1 h-5 shrink-0 pr-1">
+            <span class="eq-bar w-1 h-full bg-orange-500 rounded-full"></span>
+            <span class="eq-bar w-1 h-full bg-orange-500 rounded-full"></span>
+            <span class="eq-bar w-1 h-full bg-orange-500 rounded-full"></span>
+            <span class="eq-bar w-1 h-full bg-orange-500 rounded-full"></span>
           </div>
         </div>
 
-        <!-- Helmet Rules -->
-        <div class="card-elevated rounded-3xl p-4 sm:p-5 space-y-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Helmet Audio Controls</h2>
-
-          <label class="flex items-center justify-between cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-slate-800">When Mic is Active</p>
-              <p class="text-xs text-slate-500">Pause music or lower volume to 15%</p>
-            </div>
-            <select id="select-talk-mode" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800">
-              <option value="duck">Duck to 15%</option>
-              <option value="pause">Pause Music</option>
-            </select>
+        <!-- Phone-Friendly Music Sources -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <label for="input-audio-file" class="cursor-pointer py-3 px-3 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-900 text-xs font-bold transition flex items-center justify-center gap-2 text-center">
+            <i data-lucide="smartphone" class="w-4 h-4 text-orange-600 shrink-0"></i> <span>Pick Phone Music (MP3)</span>
           </label>
-
-          <label class="flex items-center justify-between cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-slate-800">Wind Noise Filter</p>
-              <p class="text-xs text-slate-500">150Hz high-pass mic filter</p>
-            </div>
-            <input id="toggle-wind" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
-          </label>
-
-          <label class="flex items-center justify-between cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-slate-800">Helmet Voice Prompts</p>
-              <p class="text-xs text-slate-500">Spoken "Mic On / Off" audio cue</p>
-            </div>
-            <input id="toggle-tts" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
-          </label>
+          <button id="btn-test-beat" class="py-3 px-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-zinc-800 text-xs font-bold transition flex items-center justify-center gap-2 text-center">
+            <i data-lucide="audio-lines" class="w-4 h-4 shrink-0"></i> <span>Synced Ride Beat</span>
+          </button>
+          <input id="input-audio-file" type="file" accept="audio/*" class="hidden" />
         </div>
 
-      </section>
-    </div>
-
-    <!-- Fixed Mobile / Bottom Glove-Friendly Intercom Dock -->
-    <footer class="fixed bottom-0 left-0 right-0 sm:static bg-white/95 backdrop-blur-md border-t sm:border border-slate-200 sm:rounded-3xl p-3 sm:p-4 shadow-xl sm:shadow-sm flex items-center gap-2.5 z-30">
-      <button id="btn-mic-toggle" class="flex-1 py-3.5 sm:py-4 px-4 sm:px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2.5">
-        <i id="mic-icon" data-lucide="mic-off" class="w-5 h-5 sm:w-6 sm:h-6 shrink-0"></i>
-        <div class="text-left min-w-0">
-          <div id="mic-label" class="leading-tight truncate">Tap Helmet Mic to Talk</div>
-          <div id="mic-sub" class="text-[11px] font-medium text-blue-100 truncate">Headset Button or Spacebar</div>
+        <!-- Synced Direct Audio Stream URL (works on ALL phones!) -->
+        <div class="flex gap-2">
+          <input id="input-audio-url" type="url" placeholder="Paste MP3 / Radio stream URL to sync on all phones..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <button id="btn-play-url" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition shrink-0">
+            Sync Play
+          </button>
         </div>
-      </button>
 
-      <button id="btn-sim-call" title="Isolate audio for private phone call" class="py-3.5 sm:py-4 px-3.5 sm:px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
-        <i data-lucide="phone-call" class="w-5 h-5 text-rose-600"></i>
-        <span class="hidden sm:inline">Private Call</span>
-      </button>
+        <!-- Desktop Tab Audio (auto-shown only when browser supports getDisplayMedia) -->
+        <div id="desktop-tab-box" class="hidden pt-1">
+          <button id="btn-capture-tab" class="w-full py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-zinc-700 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="cast" class="w-3.5 h-3.5"></i> Capture PC Browser Tab (Spotify / YT Music Web)
+          </button>
+        </div>
+
+        <!-- Play/Pause + Volume -->
+        <div class="flex items-center gap-3 pt-2 border-t border-stone-100">
+          <button id="btn-music-play" class="flex-1 py-3 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 disabled:opacity-40" disabled>
+            <i data-lucide="play" class="w-4 h-4"></i> <span>Play / Pause</span>
+          </button>
+          <div class="flex items-center gap-2 w-28">
+            <i data-lucide="volume-2" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <input id="input-music-vol" type="range" min="0" max="100" value="85" class="w-full accent-orange-600" />
+          </div>
+        </div>
+
+        <p class="text-[11px] text-zinc-400 leading-relaxed">
+          Note: Phone browsers (Chrome/Safari) block capturing audio from other apps like Spotify/YT Music. Pick a Local MP3 or Audio URL here to stream live to all phones—or use our Android app for background Spotify capture.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LIVE GROUP CHAT -->
+    <section id="view-chat" class="hidden flex-1 flex flex-col">
+      <div class="moto-card rounded-3xl p-4 sm:p-5 flex flex-col h-[420px]">
+        <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pack Live Chat</h2>
+          <span class="text-[11px] text-zinc-400">Each rider has their own color</span>
+        </div>
+
+        <div id="chat-messages" class="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1">
+          <div class="text-center text-xs text-zinc-400 py-6">
+            Send a message—everyone in Room <strong id="chat-pin-label">4829</strong> sees it live.
+          </div>
+        </div>
+
+        <form id="chat-form" class="pt-3 border-t border-stone-100 flex gap-2">
+          <input id="input-chat-msg" type="text" maxlength="240" placeholder="Message your riding pack..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm transition flex items-center gap-1.5 shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Persistent Bottom Glove-Friendly Intercom Dock -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 shadow-2xl z-30">
+      <div class="max-w-3xl mx-auto flex items-center gap-2.5">
+        <button id="btn-mic-toggle" class="flex-1 py-3.5 px-4 sm:px-6 rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2.5">
+          <i id="mic-icon" data-lucide="mic-off" class="w-5 h-5 sm:w-6 sm:h-6 text-orange-500 shrink-0"></i>
+          <div class="text-left min-w-0">
+            <div id="mic-label" class="leading-tight truncate">Tap Helmet Mic to Talk</div>
+            <div id="mic-sub" class="text-[11px] font-medium text-zinc-400 truncate">Headset Button or Spacebar</div>
+          </div>
+        </button>
+
+        <button id="btn-sim-call" title="Isolate audio for private phone call" class="py-3.5 px-3.5 sm:px-5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-zinc-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
+          <i data-lucide="phone-call" class="w-5 h-5 text-rose-600"></i>
+          <span class="hidden sm:inline">Private Call</span>
+        </button>
+      </div>
     </footer>
   </div>
 
   <!-- Hidden audio elements -->
-  <audio id="local-audio-el" loop playsinline></audio>
+  <audio id="local-audio-el" loop playsinline crossorigin="anonymous"></audio>
   <audio id="keepalive-audio-el" loop playsinline></audio>
   <div id="remote-audio-container" class="hidden"></div>
 
   <script>
-    const SESSION_KEY = 'ridesync_session_v3';
+    const SESSION_KEY = 'ridesync_session_v4';
+    const RIDER_COLORS = [
+      'text-orange-600 bg-orange-50 border-orange-200',
+      'text-emerald-600 bg-emerald-50 border-emerald-200',
+      'text-indigo-600 bg-indigo-50 border-indigo-200',
+      'text-rose-600 bg-rose-50 border-rose-200',
+      'text-amber-700 bg-amber-50 border-amber-200',
+      'text-cyan-700 bg-cyan-50 border-cyan-200'
+    ];
 
-    // --- STATE ---
     const state = {
       riderName: 'Suryansh',
       roomPin: '4829',
       isHost: false,
       inRoom: false,
+      activeTab: 'intercom', // 'intercom' | 'music' | 'chat'
+      unreadChat: 0,
       micOn: false,
       musicActive: false,
-      musicType: null, // 'local' | 'tab' | 'beat'
+      musicType: null, // 'local' | 'url' | 'tab' | 'beat'
       musicWasPlayingBeforeTalk: false,
       musicWasPlayingBeforeCall: false,
       musicVol: 0.85,
@@ -356,7 +397,8 @@
       ttsEnabled: true,
       onPrivateCall: false,
       myPeerId: null,
-      riders: {}
+      riders: {},
+      messages: []
     };
 
     let peer = null;
@@ -365,7 +407,6 @@
     let bcChannel = null;
     let wakeLock = null;
 
-    // Web Audio Mixer
     let audioCtx = null;
     let outgoingDest = null;
     let micGainNode = null;
@@ -380,7 +421,13 @@
 
     const el = (id) => document.getElementById(id);
 
-    // --- PERSISTENCE (SURVIVES REFRESH) ---
+    function getRiderColorClass(name) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return RIDER_COLORS[Math.abs(hash) % RIDER_COLORS.length];
+    }
+
+    // --- PERSISTENCE ---
     function saveSession() {
       try {
         localStorage.setItem(SESSION_KEY, JSON.stringify({
@@ -396,12 +443,10 @@
     }
 
     function clearSession() {
-      try {
-        localStorage.removeItem(SESSION_KEY);
-      } catch (_) {}
+      try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
     }
 
-    // --- SDP STEREO 128KBPS MUSIC TRANSFORM ---
+    // --- SDP 128KBPS STEREO ---
     function enhanceOpusSdp(sdp) {
       if (!sdp) return sdp;
       return sdp.replace(/a=fmtp:111 (.*)\r\n/g, (match, params) => {
@@ -410,10 +455,10 @@
       });
     }
 
-    // --- TOAST & VOICE CUES ---
+    // --- TOAST & CUES ---
     function showToast(msg, tone = 'info') {
       const colors = {
-        info: 'bg-slate-900 text-white',
+        info: 'bg-zinc-900 text-white',
         success: 'bg-emerald-600 text-white',
         warn: 'bg-amber-500 text-white',
         danger: 'bg-rose-600 text-white'
@@ -459,7 +504,6 @@
         audioCtx = new AC();
         outgoingDest = audioCtx.createMediaStreamDestination();
 
-        // Silent carrier keeps WebRTC audio transceiver active
         const silentOsc = audioCtx.createOscillator();
         const silentGain = audioCtx.createGain();
         silentGain.gain.value = 0.00001;
@@ -467,12 +511,11 @@
         silentGain.connect(outgoingDest);
         silentOsc.start();
 
-        // Keep-alive silent stream for MediaSession Bluetooth headset button
         try {
-          const keepAliveDest = audioCtx.createMediaStreamDestination();
-          silentGain.connect(keepAliveDest);
+          const kaDest = audioCtx.createMediaStreamDestination();
+          silentGain.connect(kaDest);
           const ka = el('keepalive-audio-el');
-          ka.srcObject = keepAliveDest.stream;
+          ka.srcObject = kaDest.stream;
           ka.play().catch(() => {});
         } catch (_) {}
 
@@ -528,16 +571,16 @@
       musicGainNode.gain.setTargetAtTime(mTarget, now, 0.06);
     }
 
-    // --- PEERJS LIVE ROOM & WEBRTC ---
+    // --- PEERJS LIVE ROOM ---
     function setConnBadge(text, color) {
       const b = el('conn-badge');
       const map = {
-        green: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        amber: 'bg-amber-50 text-amber-700 border-amber-200',
-        red: 'bg-rose-50 text-rose-700 border-rose-200'
+        green: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        amber: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+        red: 'bg-rose-500/20 text-rose-300 border-rose-500/30'
       };
-      const dot = color === 'green' ? 'bg-emerald-500' : color === 'red' ? 'bg-rose-500' : 'bg-amber-500';
-      b.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${map[color] || map.amber}`;
+      const dot = color === 'green' ? 'bg-emerald-400' : color === 'red' ? 'bg-rose-400' : 'bg-amber-400';
+      b.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${map[color] || map.amber}`;
       b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot} animate-pulse"></span> ${text}`;
     }
 
@@ -559,8 +602,7 @@
           config: {
             iceServers: [
               { urls: 'stun:stun.l.google.com:19302' },
-              { urls: 'stun:stun1.l.google.com:19302' },
-              { urls: 'stun:stun2.l.google.com:19302' }
+              { urls: 'stun:stun1.l.google.com:19302' }
             ]
           }
         });
@@ -586,9 +628,7 @@
         }
       });
 
-      peer.on('connection', (conn) => {
-        setupDataConn(conn);
-      });
+      peer.on('connection', (conn) => setupDataConn(conn));
 
       peer.on('call', (call) => {
         ensureAudioMixer();
@@ -600,7 +640,7 @@
         if (err && err.type === 'unavailable-id' && state.isHost) {
           showToast('Reconnecting host room...', 'info');
         } else if (err && err.type === 'peer-unavailable') {
-          showToast('Host not active yet—waiting...', 'warn');
+          showToast('Waiting for host to open room...', 'warn');
           setConnBadge('Waiting for Host', 'amber');
         } else {
           setConnBadge('Local Tab Sync', 'amber');
@@ -638,45 +678,7 @@
         }
       });
 
-      conn.on('data', (msg) => {
-        if (!msg) return;
-        if (msg.type === 'hello' || msg.type === 'state') {
-          const isNew = !state.riders[msg.peerId];
-          state.riders[msg.peerId] = {
-            peerId: msg.peerId,
-            name: msg.name,
-            speaking: !!msg.speaking,
-            onCall: !!msg.onCall,
-            dj: !!msg.dj,
-            isHost: !!msg.isHost,
-            isMe: false
-          };
-          renderRiders();
-          if (isNew) {
-            showToast(`${msg.name} joined the ride!`, 'success');
-            speakCue(`${msg.name} joined`);
-            if (state.isHost) {
-              broadcastToPeers({ type: 'peer_list', peers: Object.keys(state.riders) });
-            }
-          }
-        } else if (msg.type === 'music_ctrl') {
-          // Admin Play/Pause sync across all riders
-          if (msg.trackTitle) {
-            el('track-title').textContent = msg.trackTitle;
-            el('track-sub').textContent = msg.active ? 'Synced by Admin' : 'Paused by Admin';
-          }
-          if (!state.isHost && state.musicType === 'beat') {
-            if (msg.active && !state.musicActive) startTestBeat(true);
-            if (!msg.active && state.musicActive) pauseTestBeatOnly();
-          }
-        } else if (msg.type === 'peer_list' && Array.isArray(msg.peers)) {
-          msg.peers.forEach(pid => {
-            if (pid && pid !== state.myPeerId && !dataConns[pid] && pid !== 'me_temp') {
-              connectToPeer(pid);
-            }
-          });
-        }
-      });
+      conn.on('data', (msg) => handleIncomingMessage(msg));
 
       conn.on('close', () => {
         const left = state.riders[conn.peer];
@@ -689,8 +691,57 @@
         const audioEl = document.getElementById('remote-audio-' + conn.peer);
         if (audioEl) audioEl.remove();
         renderRiders();
-        if (left) showToast(`${left.name} left the room`, 'info');
+        if (left) showToast(`${left.name} left the pack`, 'info');
       });
+    }
+
+    function handleIncomingMessage(msg) {
+      if (!msg) return;
+      if (msg.type === 'hello' || msg.type === 'state') {
+        const isNew = !state.riders[msg.peerId];
+        state.riders[msg.peerId] = {
+          peerId: msg.peerId,
+          name: msg.name,
+          speaking: !!msg.speaking,
+          onCall: !!msg.onCall,
+          dj: !!msg.dj,
+          isHost: !!msg.isHost,
+          isMe: false
+        };
+        renderRiders();
+        if (isNew) {
+          showToast(`${msg.name} joined!`, 'success');
+          speakCue(`${msg.name} joined`);
+          if (state.isHost) {
+            broadcastToPeers({ type: 'peer_list', peers: Object.keys(state.riders) });
+          }
+        }
+      } else if (msg.type === 'chat') {
+        appendChatMessage(msg.sender, msg.text, msg.time, false);
+      } else if (msg.type === 'music_ctrl') {
+        if (msg.trackTitle) {
+          el('track-title').textContent = msg.trackTitle;
+          el('track-sub').textContent = msg.active ? 'Synced by Admin' : 'Paused by Admin';
+        }
+        if (msg.url && !state.isHost) {
+          playAudioUrl(msg.url, true);
+        } else if (!state.isHost && state.musicType === 'beat') {
+          if (msg.active && !state.musicActive) startTestBeat(true);
+          if (!msg.active && state.musicActive) pauseTestBeatOnly();
+        } else if (!state.isHost && state.musicType === 'url') {
+          const audioEl = el('local-audio-el');
+          if (msg.active) { state.musicActive = true; audioEl.play().catch(() => {}); }
+          else { state.musicActive = false; audioEl.pause(); }
+          updateAudioGains();
+          renderMusicUI();
+        }
+      } else if (msg.type === 'peer_list' && Array.isArray(msg.peers)) {
+        msg.peers.forEach(pid => {
+          if (pid && pid !== state.myPeerId && !dataConns[pid] && pid !== 'me_temp') {
+            connectToPeer(pid);
+          }
+        });
+      }
     }
 
     function setupMediaCall(call) {
@@ -716,6 +767,9 @@
           try { conn.send(payload); } catch (_) {}
         }
       });
+      if (bcChannel) {
+        try { bcChannel.postMessage(payload); } catch (_) {}
+      }
     }
 
     function broadcastMyState() {
@@ -725,7 +779,7 @@
         state.riders[meKey].onCall = state.onPrivateCall;
         state.riders[meKey].dj = state.musicActive;
       }
-      const payload = {
+      broadcastToPeers({
         type: 'state',
         peerId: meKey,
         name: state.riderName,
@@ -733,35 +787,79 @@
         onCall: state.onPrivateCall,
         dj: state.musicActive,
         isHost: state.isHost
-      };
-      broadcastToPeers(payload);
-      if (bcChannel) {
-        try { bcChannel.postMessage(payload); } catch (_) {}
-      }
+      });
     }
 
     function initBroadcastChannel() {
       if (bcChannel) bcChannel.close();
       try {
-        bcChannel = new BroadcastChannel('ridesync_gh_' + state.roomPin);
+        bcChannel = new BroadcastChannel('ridesync_v4_' + state.roomPin);
         bcChannel.onmessage = (e) => {
           const msg = e.data;
-          if (!msg || msg.name === state.riderName) return;
-          const id = 'tab_' + msg.name;
-          const isNew = !state.riders[id];
-          state.riders[id] = {
-            peerId: id,
-            name: msg.name,
-            speaking: !!msg.speaking,
-            onCall: !!msg.onCall,
-            dj: !!msg.dj,
-            isHost: !!msg.isHost,
-            isMe: false
-          };
-          renderRiders();
-          if (isNew) showToast(`${msg.name} joined (tab sync)`, 'success');
+          if (!msg || msg.name === state.riderName || msg.sender === state.riderName) return;
+          if (msg.type === 'chat') {
+            appendChatMessage(msg.sender, msg.text, msg.time, false);
+          } else if (msg.type === 'state') {
+            const id = 'tab_' + msg.name;
+            const isNew = !state.riders[id];
+            state.riders[id] = {
+              peerId: id,
+              name: msg.name,
+              speaking: !!msg.speaking,
+              onCall: !!msg.onCall,
+              dj: !!msg.dj,
+              isHost: !!msg.isHost,
+              isMe: false
+            };
+            renderRiders();
+            if (isNew) showToast(`${msg.name} joined (tab sync)`, 'success');
+          }
         };
       } catch (_) {}
+    }
+
+    // --- LIVE GROUP CHAT ---
+    function appendChatMessage(sender, text, time, isMe) {
+      state.messages.push({ sender, text, time, isMe });
+      if (!isMe && state.activeTab !== 'chat') {
+        state.unreadChat++;
+        const badge = el('chat-unread-badge');
+        badge.textContent = state.unreadChat;
+        badge.classList.remove('hidden');
+      }
+      renderChat();
+    }
+
+    function renderChat() {
+      const box = el('chat-messages');
+      if (!state.messages.length) return;
+      box.innerHTML = state.messages.map(m => {
+        if (m.isMe) {
+          return `
+            <div class="flex flex-col items-end">
+              <div class="max-w-[80%] rounded-2xl rounded-br-sm bg-zinc-900 text-white px-3.5 py-2 text-sm shadow-sm">
+                <p class="break-words">${escapeHtml(m.text)}</p>
+              </div>
+              <span class="text-[10px] text-zinc-400 mt-0.5 pr-1">You • ${m.time}</span>
+            </div>
+          `;
+        }
+        const colorCls = getRiderColorClass(m.sender);
+        return `
+          <div class="flex flex-col items-start">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border mb-1 ${colorCls}">${escapeHtml(m.sender)}</span>
+            <div class="max-w-[80%] rounded-2xl rounded-bl-sm bg-stone-100 text-zinc-900 px-3.5 py-2 text-sm">
+              <p class="break-words">${escapeHtml(m.text)}</p>
+            </div>
+            <span class="text-[10px] text-zinc-400 mt-0.5 pl-1">${m.time}</span>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
     // --- ROOM LIFECYCLE ---
@@ -771,9 +869,7 @@
 
     async function requestWakeLock() {
       if ('wakeLock' in navigator) {
-        try {
-          wakeLock = await navigator.wakeLock.request('screen');
-        } catch (_) {}
+        try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {}
       }
     }
 
@@ -790,12 +886,11 @@
       saveSession();
       el('active-pin').textContent = pin;
       el('waiting-pin').textContent = pin;
+      el('chat-pin-label').textContent = pin;
       el('screen-lobby').classList.add('hidden');
       el('screen-room').classList.remove('hidden');
 
-      if (!skipPrompt) {
-        await ensureMicStream();
-      }
+      if (!skipPrompt) await ensureMicStream();
       requestWakeLock();
       setupMediaSession();
       renderRiders();
@@ -829,6 +924,7 @@
       state.micOn = false;
       state.onPrivateCall = false;
       state.inRoom = false;
+      state.messages = [];
       el('private-call-banner').classList.add('hidden');
       el('screen-room').classList.add('hidden');
       el('screen-lobby').classList.remove('hidden');
@@ -837,7 +933,7 @@
     // --- SHARED MUSIC ---
     async function captureTabAudio() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-        showToast('Tab capture is PC-only. Use Local MP3 or Ride Beat on phone.', 'warn');
+        showToast('Tab audio is desktop-only. Use Phone Music or Audio URL.', 'warn');
         return;
       }
       try {
@@ -855,18 +951,15 @@
         tabSource.connect(musicGainNode);
         state.musicType = 'tab';
         state.musicActive = true;
-        el('track-title').textContent = 'Spotify / YT Music (Live Tab)';
-        el('track-sub').textContent = 'Streaming 128kbps stereo to group';
+        el('track-title').textContent = 'PC Browser Tab (Live Audio)';
+        el('track-sub').textContent = 'Streaming 128kbps stereo to pack';
         el('btn-music-play').disabled = false;
         updateAudioGains();
         renderMusicUI();
         broadcastMyState();
-        broadcastToPeers({ type: 'music_ctrl', active: true, trackTitle: 'Spotify / YT Music (Live Tab)' });
-        showToast('Live tab music streaming!', 'success');
+        broadcastToPeers({ type: 'music_ctrl', active: true, trackTitle: 'PC Browser Tab (Live Audio)' });
         audioTracks[0].onended = () => stopAllMusic();
-      } catch (_) {
-        showToast('Tab audio share cancelled', 'info');
-      }
+      } catch (_) {}
     }
 
     function loadLocalMp3(file) {
@@ -882,13 +975,39 @@
       state.musicActive = true;
       audioEl.play().catch(() => {});
       el('track-title').textContent = file.name;
-      el('track-sub').textContent = 'Streaming 128kbps stereo to group';
+      el('track-sub').textContent = 'Streaming 128kbps stereo from phone';
       el('btn-music-play').disabled = false;
       updateAudioGains();
       renderMusicUI();
       broadcastMyState();
       broadcastToPeers({ type: 'music_ctrl', active: true, trackTitle: file.name });
       showToast(`Streaming ${file.name}`, 'success');
+    }
+
+    function playAudioUrl(url, fromSync = false) {
+      if (!url) return;
+      ensureAudioMixer();
+      stopAllMusic();
+      const audioEl = el('local-audio-el');
+      audioEl.src = url;
+      if (!localAudioSource) {
+        localAudioSource = audioCtx.createMediaElementSource(audioEl);
+        localAudioSource.connect(musicGainNode);
+      }
+      state.musicType = 'url';
+      state.musicActive = true;
+      audioEl.play().catch(() => {
+        showToast('Could not play stream URL (CORS or invalid audio link)', 'warn');
+      });
+      el('track-title').textContent = 'Synced Audio Stream';
+      el('track-sub').textContent = url;
+      el('btn-music-play').disabled = false;
+      updateAudioGains();
+      renderMusicUI();
+      broadcastMyState();
+      if (!fromSync) {
+        broadcastToPeers({ type: 'music_ctrl', active: true, trackTitle: 'Synced Audio Stream', url });
+      }
     }
 
     function startTestBeat(fromSync = false) {
@@ -916,7 +1035,7 @@
       playNote();
       beatInterval = setInterval(playNote, 380);
       el('track-title').textContent = 'Highway Ride Beat';
-      el('track-sub').textContent = 'Streaming 128kbps stereo to group';
+      el('track-sub').textContent = 'Synced across all phones';
       el('btn-music-play').disabled = false;
       updateAudioGains();
       renderMusicUI();
@@ -928,10 +1047,7 @@
 
     function pauseTestBeatOnly() {
       state.musicActive = false;
-      if (beatInterval) {
-        clearInterval(beatInterval);
-        beatInterval = null;
-      }
+      if (beatInterval) { clearInterval(beatInterval); beatInterval = null; }
       updateAudioGains();
       renderMusicUI();
       broadcastMyState();
@@ -946,45 +1062,28 @@
       const audioEl = el('local-audio-el');
       if (state.musicActive) {
         state.musicActive = false;
-        if (state.musicType === 'local') audioEl.pause();
-        if (state.musicType === 'beat' && beatInterval) {
-          clearInterval(beatInterval);
-          beatInterval = null;
-        }
+        if (state.musicType === 'local' || state.musicType === 'url') audioEl.pause();
+        if (state.musicType === 'beat' && beatInterval) { clearInterval(beatInterval); beatInterval = null; }
       } else {
-        if (state.musicType === 'beat') {
-          startTestBeat(true);
-        } else {
+        if (state.musicType === 'beat') startTestBeat(true);
+        else {
           state.musicActive = true;
-          if (state.musicType === 'local') audioEl.play().catch(() => {});
+          if (state.musicType === 'local' || state.musicType === 'url') audioEl.play().catch(() => {});
         }
       }
       updateAudioGains();
       renderMusicUI();
       broadcastMyState();
-      broadcastToPeers({
-        type: 'music_ctrl',
-        active: state.musicActive,
-        trackTitle: el('track-title').textContent
-      });
+      broadcastToPeers({ type: 'music_ctrl', active: state.musicActive, trackTitle: el('track-title').textContent });
     }
 
     function stopAllMusic() {
       state.musicActive = false;
-      if (beatInterval) {
-        clearInterval(beatInterval);
-        beatInterval = null;
-      }
+      if (beatInterval) { clearInterval(beatInterval); beatInterval = null; }
       const audioEl = el('local-audio-el');
       if (audioEl && !audioEl.paused) audioEl.pause();
-      if (tabStream) {
-        tabStream.getTracks().forEach(t => t.stop());
-        tabStream = null;
-      }
-      if (tabSource) {
-        try { tabSource.disconnect(); } catch (_) {}
-        tabSource = null;
-      }
+      if (tabStream) { tabStream.getTracks().forEach(t => t.stop()); tabStream = null; }
+      if (tabSource) { try { tabSource.disconnect(); } catch (_) {} tabSource = null; }
       updateAudioGains();
       renderMusicUI();
       broadcastMyState();
@@ -1005,7 +1104,7 @@
           state.musicWasPlayingBeforeTalk = true;
           if (state.talkMode === 'pause') {
             state.musicActive = false;
-            if (state.musicType === 'local') el('local-audio-el').pause();
+            if (state.musicType === 'local' || state.musicType === 'url') el('local-audio-el').pause();
           }
         } else {
           state.musicWasPlayingBeforeTalk = false;
@@ -1016,7 +1115,7 @@
         speakCue('Mic off');
         if (state.musicWasPlayingBeforeTalk && state.talkMode === 'pause') {
           state.musicActive = true;
-          if (state.musicType === 'local') el('local-audio-el').play().catch(() => {});
+          if (state.musicType === 'local' || state.musicType === 'url') el('local-audio-el').play().catch(() => {});
         }
       }
       updateAudioGains();
@@ -1028,20 +1127,14 @@
 
     // --- PRIVATE PHONE CALL ISOLATION ---
     function triggerIncomingCall() {
-      if (state.onPrivateCall) {
-        endPrivateCall();
-        return;
-      }
+      if (state.onPrivateCall) { endPrivateCall(); return; }
       el('call-modal').classList.remove('hidden');
       playChime(880, 0.2);
       ringInterval = setInterval(() => playChime(880, 0.18), 1100);
     }
 
     function stopRingtone() {
-      if (ringInterval) {
-        clearInterval(ringInterval);
-        ringInterval = null;
-      }
+      if (ringInterval) { clearInterval(ringInterval); ringInterval = null; }
       el('call-modal').classList.add('hidden');
     }
 
@@ -1049,7 +1142,7 @@
       stopRingtone();
       state.onPrivateCall = true;
       state.musicWasPlayingBeforeCall = state.musicActive;
-      if (state.musicActive && state.musicType === 'local') el('local-audio-el').pause();
+      if (state.musicActive && (state.musicType === 'local' || state.musicType === 'url')) el('local-audio-el').pause();
       state.musicActive = false;
       state.micOn = false;
 
@@ -1069,29 +1162,46 @@
       el('private-call-banner').classList.add('hidden');
       if (state.musicWasPlayingBeforeCall) {
         state.musicActive = true;
-        if (state.musicType === 'local') el('local-audio-el').play().catch(() => {});
+        if (state.musicType === 'local' || state.musicType === 'url') el('local-audio-el').play().catch(() => {});
       }
       updateAudioGains();
       renderMusicUI();
       broadcastMyState();
       renderRiders();
-      showToast('Reconnected to Ride Room', 'success');
-      speakCue('Back in ride room');
+      showToast('Reconnected to Ride Pack', 'success');
+      speakCue('Back in ride pack');
     }
 
-    // --- BLUETOOTH HEADSET BUTTON (MEDIASESSION) ---
     function setupMediaSession() {
       if ('mediaSession' in navigator) {
         try {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: 'RideSync Helmet Intercom',
-            artist: `Room ${state.roomPin}`,
+            artist: `Pack ${state.roomPin}`,
             album: 'Press Headset Button to Toggle Mic'
           });
           navigator.mediaSession.setActionHandler('play', () => toggleMic());
           navigator.mediaSession.setActionHandler('pause', () => toggleMic());
           navigator.mediaSession.setActionHandler('nexttrack', () => toggleMic());
         } catch (_) {}
+      }
+    }
+
+    // --- TAB NAVIGATION ---
+    function switchCockpitTab(tab) {
+      state.activeTab = tab;
+      ['intercom', 'music', 'chat'].forEach(t => {
+        el('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = el('nav-' + t);
+        if (t === tab) {
+          btn.className = 'relative py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-zinc-900 shadow-sm transition flex items-center justify-center gap-1.5';
+        } else {
+          btn.className = 'relative py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-600 hover:text-zinc-900 transition flex items-center justify-center gap-1.5';
+        }
+      });
+      if (tab === 'chat') {
+        state.unreadChat = 0;
+        el('chat-unread-badge').classList.add('hidden');
       }
     }
 
@@ -1103,26 +1213,26 @@
 
       el('riders-grid').innerHTML = list.map(r => {
         const initials = r.name.replace(' (You)', '').slice(0, 2).toUpperCase();
-        let statusText = r.isHost ? 'Admin • Listening' : 'Listening';
-        let statusClass = 'text-slate-400';
-        let cardBorder = 'border-slate-200 bg-slate-50/70';
-        let avatarClass = 'bg-slate-200 text-slate-700';
+        let statusText = r.isHost ? 'Admin • Ready' : 'Ready';
+        let statusClass = 'text-zinc-400';
+        let cardBorder = 'border-stone-200 bg-stone-50/70';
+        let avatarClass = 'bg-stone-200 text-zinc-700';
 
         if (r.onCall) {
           statusText = 'Private Call 🔒';
-          statusClass = 'text-rose-600 font-semibold';
+          statusClass = 'text-rose-600 font-bold';
           cardBorder = 'border-rose-200 bg-rose-50/60';
           avatarClass = 'bg-rose-100 text-rose-700';
         } else if (r.speaking) {
           statusText = 'Speaking Live';
-          statusClass = 'text-emerald-600 font-semibold';
+          statusClass = 'text-emerald-600 font-bold';
           cardBorder = 'border-emerald-300 bg-emerald-50/60';
           avatarClass = 'bg-emerald-600 text-white speaking-ring';
         } else if (r.dj) {
           statusText = 'Sharing Music ♪';
-          statusClass = 'text-blue-600 font-semibold';
-          cardBorder = 'border-blue-200 bg-blue-50/50';
-          avatarClass = 'bg-blue-600 text-white';
+          statusClass = 'text-orange-600 font-bold';
+          cardBorder = 'border-orange-200 bg-orange-50/50';
+          avatarClass = 'bg-orange-600 text-white';
         }
 
         return `
@@ -1130,7 +1240,7 @@
             <div class="relative w-11 h-11 rounded-full ${avatarClass} flex items-center justify-center font-bold text-sm mb-2">
               ${initials}
             </div>
-            <p class="font-bold text-xs sm:text-sm text-slate-900 truncate w-full">${r.name}</p>
+            <p class="font-bold text-xs sm:text-sm text-zinc-900 truncate w-full">${escapeHtml(r.name)}</p>
             <p class="text-[11px] ${statusClass} mt-0.5 truncate w-full">${statusText}</p>
           </div>
         `;
@@ -1146,17 +1256,17 @@
         btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i> <span>Pause Music</span>`;
         if (state.micOn && state.talkMode === 'duck') {
           badge.textContent = 'Ducked (15%)';
-          badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700';
         } else {
           badge.textContent = 'Streaming Live';
-          badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700';
         }
         eq.classList.remove('hidden');
         eq.classList.add('flex');
       } else {
         btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> <span>Play / Resume</span>`;
         badge.textContent = state.musicType ? 'Paused' : 'Stopped';
-        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-zinc-600';
         eq.classList.add('hidden');
         eq.classList.remove('flex');
       }
@@ -1170,30 +1280,34 @@
       const icon = el('mic-icon');
 
       if (state.micOn) {
-        btn.className = 'flex-1 py-3.5 sm:py-4 px-4 sm:px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2.5';
+        btn.className = 'flex-1 py-3.5 px-4 sm:px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2.5';
         icon.setAttribute('data-lucide', 'mic');
+        icon.className = 'w-5 h-5 sm:w-6 sm:h-6 text-white shrink-0';
         label.textContent = 'LIVE ON MIC — Tap to Mute';
         sub.textContent = state.talkMode === 'pause' ? 'Music paused while talking' : 'Music ducked to 15%';
+        sub.className = 'text-[11px] font-medium text-emerald-100 truncate';
       } else {
-        btn.className = 'flex-1 py-3.5 sm:py-4 px-4 sm:px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2.5';
+        btn.className = 'flex-1 py-3.5 px-4 sm:px-6 rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2.5';
         icon.setAttribute('data-lucide', 'mic-off');
+        icon.className = 'w-5 h-5 sm:w-6 sm:h-6 text-orange-500 shrink-0';
         label.textContent = 'Tap Helmet Mic to Talk';
         sub.textContent = 'Headset Button or Spacebar';
+        sub.className = 'text-[11px] font-medium text-zinc-400 truncate';
       }
       lucide.createIcons();
     }
 
-    // --- EVENT BINDINGS ---
+    // --- EVENTS ---
     el('tab-create').addEventListener('click', () => {
-      el('tab-create').className = 'py-2.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition';
-      el('tab-join').className = 'py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      el('tab-create').className = 'py-2.5 rounded-lg text-sm font-bold bg-white text-zinc-900 shadow-sm transition';
+      el('tab-join').className = 'py-2.5 rounded-lg text-sm font-bold text-zinc-500 hover:text-zinc-900 transition';
       el('panel-create').classList.remove('hidden');
       el('panel-join').classList.add('hidden');
     });
 
     el('tab-join').addEventListener('click', () => {
-      el('tab-join').className = 'py-2.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition';
-      el('tab-create').className = 'py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      el('tab-join').className = 'py-2.5 rounded-lg text-sm font-bold bg-white text-zinc-900 shadow-sm transition';
+      el('tab-create').className = 'py-2.5 rounded-lg text-sm font-bold text-zinc-500 hover:text-zinc-900 transition';
       el('panel-join').classList.remove('hidden');
       el('panel-create').classList.add('hidden');
     });
@@ -1202,52 +1316,51 @@
       el('preview-pin').textContent = generatePin();
     });
 
-    el('btn-start-room').addEventListener('click', () => {
-      enterRoom(el('preview-pin').textContent.trim(), true);
-    });
+    el('btn-start-room').addEventListener('click', () => enterRoom(el('preview-pin').textContent.trim(), true));
 
     el('btn-join-room').addEventListener('click', () => {
       const pin = el('input-join-pin').value.trim();
-      if (pin.length < 4) {
-        showToast('Enter a valid 4-6 digit PIN', 'warn');
-        return;
-      }
+      if (pin.length < 4) { showToast('Enter a valid 4-6 digit PIN', 'warn'); return; }
       enterRoom(pin, false);
     });
 
     el('btn-copy-pin').addEventListener('click', () => {
       const pin = state.roomPin;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pin).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = pin;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pin).catch(() => {});
       showToast(`PIN ${pin} copied!`, 'info');
     });
 
     el('btn-share-invite').addEventListener('click', () => {
       const baseUrl = window.location.href.split('?')[0].split('#')[0];
       const shareUrl = `${baseUrl}?pin=${state.roomPin}`;
-      const text = `Join my RideSync helmet intercom! PIN: ${state.roomPin}`;
+      const text = `Join my RideSync pack! PIN: ${state.roomPin}`;
       if (navigator.share) {
-        navigator.share({ title: 'RideSync Invite', text, url: shareUrl }).catch(() => {});
+        navigator.share({ title: 'RideSync Pack Invite', text, url: shareUrl }).catch(() => {});
       } else {
-        const full = `${text} — ${shareUrl}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(full).catch(() => {});
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(`${text} — ${shareUrl}`).catch(() => {});
         showToast(`Invite link copied (PIN ${state.roomPin})`, 'success');
       }
+    });
+
+    el('nav-intercom').addEventListener('click', () => switchCockpitTab('intercom'));
+    el('nav-music').addEventListener('click', () => switchCockpitTab('music'));
+    el('nav-chat').addEventListener('click', () => switchCockpitTab('chat'));
+
+    el('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = el('input-chat-msg');
+      const text = input.value.trim();
+      if (!text) return;
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      appendChatMessage(state.riderName, text, now, true);
+      broadcastToPeers({ type: 'chat', sender: state.riderName, text, time: now });
+      input.value = '';
     });
 
     el('btn-leave-room').addEventListener('click', leaveRoom);
     el('btn-capture-tab').addEventListener('click', captureTabAudio);
     el('btn-test-beat').addEventListener('click', () => startTestBeat(false));
+    el('btn-play-url').addEventListener('click', () => playAudioUrl(el('input-audio-url').value.trim(), false));
     el('input-audio-file').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) loadLocalMp3(file);
@@ -1269,10 +1382,7 @@
     el('toggle-wind').addEventListener('change', (e) => {
       state.windFilter = e.target.checked;
       saveSession();
-      if (windFilterNode && audioCtx) {
-        windFilterNode.frequency.setValueAtTime(state.windFilter ? 150 : 10, audioCtx.currentTime);
-      }
-      showToast(state.windFilter ? 'Wind Filter ON' : 'Wind Filter OFF', 'info');
+      if (windFilterNode && audioCtx) windFilterNode.frequency.setValueAtTime(state.windFilter ? 150 : 10, audioCtx.currentTime);
     });
 
     el('toggle-tts').addEventListener('change', (e) => {
@@ -1295,9 +1405,12 @@
       }
     });
 
-    // --- INIT: RESTORE SESSION ON REFRESH OR ?pin= LINK ---
+    // --- INIT ---
     (function initApp() {
       lucide.createIcons();
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function') {
+        el('desktop-tab-box').classList.remove('hidden');
+      }
       try {
         const params = new URLSearchParams(window.location.search);
         const urlPin = params.get('pin');
